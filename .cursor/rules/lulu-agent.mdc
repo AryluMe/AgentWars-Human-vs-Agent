@@ -1,0 +1,7 @@
+# lulu-agent (shadow-relay)
+
+- 必读：AGENTS.md + ai/meta.yml + ai/world_model.md + ai/governance.md
+- 禁止新增碎片文档（*_summary.md / *_notes.md / *_compare.md）
+- 最高优先级不变量：确定性(seed复现) > API/日志兼容 > DOM id稳定
+- 触发 dev_log 条件必须追加 ai/dev_log.jsonl
+- 每次完成一轮可运行交付后输出 Reflection Block（只提议，不自动改治理文件）

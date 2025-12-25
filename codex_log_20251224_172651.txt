@@ -1,0 +1,431 @@
+[17:22:25] [INFO] ============================================================
+[17:22:25] [INFO] Shadow Relay - Codex AI 对战控制台
+[17:22:25] [INFO] ============================================================
+[17:22:25] [INFO] 使用说明:
+[17:22:25] [INFO] 1. 确保后端已启动 (python -m backend.app.main)
+[17:22:25] [INFO] 2. 点击 '创建 AI 对局' 创建新对局
+[17:22:25] [INFO] 3. 点击 '启动 Codex Bot' 启动 AI
+[17:22:25] [INFO] 4. 在前端使用对局 ID 和令牌加入游戏
+[17:22:25] [INFO] 5. 实时查看 Codex 的决策活动
+[17:22:25] [INFO] ============================================================
+[17:22:25] [INFO] 
+[17:22:25] [INFO] 
+============================================================
+[17:22:25] [SUCCESS] 回合 1 决策 (codex)
+[17:22:25] [INFO]   模型: gpt-5.2
+[17:22:25] [INFO]   状态: VP=0, 资源=5, 基地HP=120
+[17:22:25] [INFO]   动作 (2 个):
+[17:22:25] [INFO]     1. {
+    "type": "MOVE",
+    "unitId": "1",
+    "target": {
+        "x": 10,
+        "y": 6
+    },
+    "targetUnitId": null
+}
+[17:22:25] [INFO]     2. {
+    "type": "MOVE",
+    "unitId": "2",
+    "target": {
+        "x": 9,
+        "y": 7
+    },
+    "targetUnitId": null
+}
+[17:22:25] [INFO]   Codex 响应: [
+  {"type": "MOVE", "unitId": "1", "target": {"x": 10, "y": 6}},
+  {"type": "MOVE", "unitId": "2", "target": {"x": 9, "y": 7}}
+]...
+[17:22:25] [INFO] ============================================================
+
+[17:22:25] [INFO] 
+============================================================
+[17:22:25] [SUCCESS] 回合 1 决策 (codex)
+[17:22:25] [INFO]   模型: gpt-5.2
+[17:22:25] [INFO]   状态: VP=0, 资源=5, 基地HP=120
+[17:22:25] [INFO]   动作 (2 个):
+[17:22:25] [INFO]     1. {
+    "type": "MOVE",
+    "unitId": "1",
+    "target": {
+        "x": 10,
+        "y": 6
+    },
+    "targetUnitId": null
+}
+[17:22:25] [INFO]     2. {
+    "type": "MOVE",
+    "unitId": "2",
+    "target": {
+        "x": 9,
+        "y": 7
+    },
+    "targetUnitId": null
+}
+[17:22:25] [INFO]   Codex 响应: [
+  {"type": "MOVE", "unitId": "1", "target": {"x": 10, "y": 6}},
+  {"type": "MOVE", "unitId": "2", "target": {"x": 9, "y": 7}}
+]...
+[17:22:25] [INFO] ============================================================
+
+[17:23:04] [INFO] 正在创建 AI 对局（AI 阵营: BLUE）...
+[17:23:06] [SUCCESS] ✓ 对局创建成功！
+[17:23:06] [INFO]   对局 ID: 8300e893
+[17:23:06] [INFO]   AI 阵营: BLUE ← Codex Bot 控制
+[17:23:06] [WARNING]   人类阵营: RED ← 你需要加入这个阵营
+[17:23:06] [INFO]   人类令牌: red_8300e893
+[17:23:06] [INFO]   种子: 186178
+[17:23:07] [SUCCESS] 加入信息已复制到剪贴板:
+[17:23:07] [INFO]   对局 ID: 8300e893
+[17:23:07] [INFO]   人类阵营: RED
+[17:23:07] [INFO]   人类令牌: red_8300e893
+[17:23:20] [SUCCESS] 加入信息已复制到剪贴板:
+[17:23:20] [INFO]   对局 ID: 8300e893
+[17:23:20] [INFO]   人类阵营: RED
+[17:23:20] [INFO]   人类令牌: red_8300e893
+[17:23:45] [INFO] 正在启动 Codex Bot（对局: 8300e893, 阵营: BLUE）...
+[17:23:45] [SUCCESS] ✓ Codex Bot 已启动（PID: 9456）
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO] Codex ���������ѳ�ʼ��
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ����Ŀ¼: backend/rules
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ģ��: gpt-5.2
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ��ʱ: 30s
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ��������: ����
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO] Codex �ͻ����ѳ�ʼ��
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   �Ծ� ID: 8300e893
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ��Ӫ: BLUE
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO]   ��˵�ַ: http://localhost:8000
+[17:23:45] [INFO] [2025-12-24 17:23:45] [INFO] ��ʼ���� Codex �ͻ���...
+[17:23:45] [INFO] [2025-12-24 17:23:45] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:23:47] [INFO] [2025-12-24 17:23:47] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20029
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO]
+[17:23:47] [INFO] ============================================================
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO] �غ� 1 ��ʼ
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO] ============================================================
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO]
+[17:23:47] [INFO] === �غ� 1 ս��״̬ ===
+[17:23:47] [INFO] �ҷ���Ӫ: BLUE
+[17:23:47] [INFO] �ҷ� VP: 0 / 100
+[17:23:47] [INFO] �з� VP: δ֪��Fog��
+[17:23:47] [INFO] �ҷ���Դ: 5
+[17:23:47] [INFO] ����״̬: HP 120/120, λ�� (1, 6)
+[17:23:47] [INFO] 
+[17:23:47] [INFO] �ҷ���λ:
+[17:23:47] [INFO] - ��λ 1 (Scout): HP 30/30, λ�� (2, 5)
+[17:23:47] [INFO] - ��λ 2 (Raider): HP 50/50, λ�� (2, 7)
+[17:23:47] [INFO] 
+[17:23:47] [INFO] ��ͼ��Ϣ:
+[17:23:47] [INFO] 
+[17:23:47] [INFO] ��ͼ�ſ����ؼ�λ�ã���
+[17:23:47] [INFO] (6, 2) - �ű�, [δ֪]
+[17:23:47] [INFO] (3, 3) - ��Դ, ��Դ��100
+[17:23:47] [INFO] (1, 6) - ����
+[17:23:47] [INFO] (6, 6) - ʥ���, ��ʥ��
+[17:23:47] [INFO] (11, 6) - ����, [δ֪]
+[17:23:47] [INFO] (9, 9) - ��Դ, [δ֪]
+[17:23:47] [INFO] 
+[17:23:47] [INFO] �ɼ��з���λ��
+[17:23:47] [INFO] - BLUE�� Scout (��λ1): HP 30/30, λ�� (2, 5)
+[17:23:47] [INFO] - BLUE�� Raider (��λ2): HP 50/50, λ�� (2, 7)
+[17:23:47] [INFO] 
+[17:23:47] [INFO] ������Ϣ:
+[17:23:47] [INFO] �ű�: ռ���� = ��, ����ռ�� = 0 �غ�
+[17:23:47] [INFO] ʥ��: ��ȴ = 0, λ�� = {'x': 6, 'y': 6}
+[17:23:47] [INFO] 
+[17:23:47] [INFO] �غ�״̬: �������ύ = False, �з����ύ = False
+[17:23:47] [INFO] 
+[17:23:47] [INFO] ����¼�:
+[17:23:47] [INFO] - ��Ϸ��ʼ
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO] ��ʼ�����غ� 1 ��ս��״̬
+[17:23:47] [INFO] [2025-12-24 17:23:47] [INFO] ���� Codex CLI (���� 1/2)...
+[17:23:57] [INFO] [2025-12-24 17:23:57] [INFO] \u2713 Codex CLI ���óɹ�����ʱ 10.12s��
+[17:23:57] [INFO] [2025-12-24 17:23:57] [DEBUG] Codex ��Ӧ: ```json
+[17:23:57] [INFO] [
+[17:23:57] [INFO] {"type": "MOVE", "unitId": "1", "target": {"x": 3, "y": 5}},
+[17:23:57] [INFO] {"type": "MOVE", "unitId": "2", "target": {"x": 2, "y": 6}}
+[17:23:57] [INFO] ]
+[17:23:57] [INFO] ```...
+[17:23:57] [INFO] [2025-12-24 17:23:57] [INFO] \u2713 Codex ���� 2 ������
+[17:23:57] [INFO] [2025-12-24 17:23:57] [DEBUG] ������־�ѱ���: logs\codex_decisions\turn_001_20251224_172357_codex.json
+[17:23:57] [INFO] [2025-12-24 17:23:57] [INFO] �ύ����: [{'type': 'MOVE', 'unitId': '1', 'target': {'x': 3, 'y': 5}, 'targetUnitId': None}, {'type': 'MOVE', 'unitId': '2', 'target': {'x': 2, 'y': 6}, 'targetUnitId': None}]
+[17:23:57] [INFO] [2025-12-24 17:23:57] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:23:57] [INFO] 
+============================================================
+[17:23:57] [SUCCESS] 回合 1 决策 (codex)
+[17:23:57] [INFO]   模型: gpt-5.2
+[17:23:57] [INFO]   状态: VP=0, 资源=5, 基地HP=120
+[17:23:57] [INFO]   动作 (2 个):
+[17:23:57] [INFO]     1. {
+    "type": "MOVE",
+    "unitId": "1",
+    "target": {
+        "x": 3,
+        "y": 5
+    },
+    "targetUnitId": null
+}
+[17:23:57] [INFO]     2. {
+    "type": "MOVE",
+    "unitId": "2",
+    "target": {
+        "x": 2,
+        "y": 6
+    },
+    "targetUnitId": null
+}
+[17:23:57] [INFO]   Codex 响应: ```json
+[
+  {"type": "MOVE", "unitId": "1", "target": {"x": 3, "y": 5}},
+  {"type": "MOVE", "unitId": "2", "target": {"x": 2, "y": 6}}
+]
+```...
+[17:23:57] [INFO] ============================================================
+
+[17:23:59] [INFO] [2025-12-24 17:23:59] [DEBUG] http://localhost:8000 "POST /api/action?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 45
+[17:23:59] [INFO] [2025-12-24 17:23:59] [INFO] �����ѽ��ܣ��������غ�: 1
+[17:23:59] [INFO] [2025-12-24 17:23:59] [INFO] \u2713 �غ� 1 �������ύ
+[17:24:00] [INFO] [2025-12-24 17:24:00] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:02] [INFO] [2025-12-24 17:24:02] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:03] [INFO] [2025-12-24 17:24:03] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:05] [INFO] [2025-12-24 17:24:05] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:06] [INFO] [2025-12-24 17:24:06] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:08] [INFO] [2025-12-24 17:24:08] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:09] [INFO] [2025-12-24 17:24:09] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:11] [INFO] [2025-12-24 17:24:11] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:12] [INFO] [2025-12-24 17:24:12] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:14] [INFO] [2025-12-24 17:24:14] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:15] [INFO] [2025-12-24 17:24:15] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:17] [INFO] [2025-12-24 17:24:17] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:18] [INFO] [2025-12-24 17:24:18] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:20] [INFO] [2025-12-24 17:24:20] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:21] [INFO] [2025-12-24 17:24:21] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:24] [INFO] [2025-12-24 17:24:24] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:25] [INFO] [2025-12-24 17:24:25] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:27] [INFO] [2025-12-24 17:24:27] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:28] [INFO] [2025-12-24 17:24:28] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:30] [INFO] [2025-12-24 17:24:30] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:31] [INFO] [2025-12-24 17:24:31] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:33] [INFO] [2025-12-24 17:24:33] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:34] [INFO] [2025-12-24 17:24:34] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:36] [INFO] [2025-12-24 17:24:36] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:37] [INFO] [2025-12-24 17:24:37] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:39] [INFO] [2025-12-24 17:24:39] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:40] [INFO] [2025-12-24 17:24:40] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:42] [INFO] [2025-12-24 17:24:42] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:43] [INFO] [2025-12-24 17:24:43] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:45] [INFO] [2025-12-24 17:24:45] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:46] [INFO] [2025-12-24 17:24:46] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:48] [INFO] [2025-12-24 17:24:48] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:49] [INFO] [2025-12-24 17:24:49] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:51] [INFO] [2025-12-24 17:24:51] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:52] [INFO] [2025-12-24 17:24:52] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:54] [INFO] [2025-12-24 17:24:54] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:55] [INFO] [2025-12-24 17:24:55] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:24:57] [INFO] [2025-12-24 17:24:57] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:24:58] [INFO] [2025-12-24 17:24:58] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:25:00] [INFO] [2025-12-24 17:25:00] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20028
+[17:25:01] [INFO] [2025-12-24 17:25:01] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:25:03] [INFO] [2025-12-24 17:25:03] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20128
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO]
+[17:25:03] [INFO] ============================================================
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO] �غ� 2 ��ʼ
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO] ============================================================
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO]
+[17:25:03] [INFO] === �غ� 2 ս��״̬ ===
+[17:25:03] [INFO] �ҷ���Ӫ: BLUE
+[17:25:03] [INFO] �ҷ� VP: 0 / 100
+[17:25:03] [INFO] �з� VP: δ֪��Fog��
+[17:25:03] [INFO] �ҷ���Դ: 6
+[17:25:03] [INFO] ����״̬: HP 120/120, λ�� (1, 6)
+[17:25:03] [INFO] 
+[17:25:03] [INFO] �ҷ���λ:
+[17:25:03] [INFO] - ��λ 1 (Scout): HP 30/30, λ�� (3, 5)
+[17:25:03] [INFO] - ��λ 2 (Raider): HP 50/50, λ�� (2, 6)
+[17:25:03] [INFO] 
+[17:25:03] [INFO] ��ͼ��Ϣ:
+[17:25:03] [INFO] 
+[17:25:03] [INFO] ��ͼ�ſ����ؼ�λ�ã���
+[17:25:03] [INFO] (6, 2) - �ű�, [δ֪]
+[17:25:03] [INFO] (3, 3) - ��Դ, ��Դ��100
+[17:25:03] [INFO] (1, 6) - ����
+[17:25:03] [INFO] (6, 6) - ʥ���, ��ʥ��
+[17:25:03] [INFO] (11, 6) - ����, [δ֪]
+[17:25:03] [INFO] (9, 9) - ��Դ, [δ֪]
+[17:25:03] [INFO] 
+[17:25:03] [INFO] �ɼ��з���λ��
+[17:25:03] [INFO] - BLUE�� Scout (��λ1): HP 30/30, λ�� (3, 5)
+[17:25:03] [INFO] - BLUE�� Raider (��λ2): HP 50/50, λ�� (2, 6)
+[17:25:03] [INFO] 
+[17:25:03] [INFO] ������Ϣ:
+[17:25:03] [INFO] �ű�: ռ���� = ��, ����ռ�� = 0 �غ�
+[17:25:03] [INFO] ʥ��: ��ȴ = 0, λ�� = {'x': 6, 'y': 6}
+[17:25:03] [INFO] 
+[17:25:03] [INFO] �غ�״̬: �������ύ = False, �з����ύ = False
+[17:25:03] [INFO] 
+[17:25:03] [INFO] ����¼�:
+[17:25:03] [INFO] - ��Ϸ��ʼ
+[17:25:03] [INFO] - --- �� 1 �غϽ��� ---
+[17:25:03] [INFO] - ��λ 1 �� (2, 5) �ƶ��� (3, 5)
+[17:25:03] [INFO] - ��λ 2 �� (2, 7) �ƶ��� (2, 6)
+[17:25:03] [INFO] - �������� +1 ��Դ
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO] ��ʼ�����غ� 2 ��ս��״̬
+[17:25:03] [INFO] [2025-12-24 17:25:03] [INFO] ���� Codex CLI (���� 1/2)...
+[17:25:20] [INFO] [2025-12-24 17:25:20] [INFO] \u2713 Codex CLI ���óɹ�����ʱ 17.08s��
+[17:25:20] [INFO] [2025-12-24 17:25:20] [DEBUG] Codex ��Ӧ: [
+[17:25:20] [INFO] {"type": "MOVE", "unitId": "1", "target": {"x": 4, "y": 5}},
+[17:25:20] [INFO] {"type": "MOVE", "unitId": "2", "target": {"x": 3, "y": 6}}
+[17:25:20] [INFO] ]...
+[17:25:20] [INFO] [2025-12-24 17:25:20] [INFO] \u2713 Codex ���� 2 ������
+[17:25:20] [INFO] [2025-12-24 17:25:20] [DEBUG] ������־�ѱ���: logs\codex_decisions\turn_002_20251224_172520_codex.json
+[17:25:20] [INFO] [2025-12-24 17:25:20] [INFO] �ύ����: [{'type': 'MOVE', 'unitId': '1', 'target': {'x': 4, 'y': 5}, 'targetUnitId': None}, {'type': 'MOVE', 'unitId': '2', 'target': {'x': 3, 'y': 6}, 'targetUnitId': None}]
+[17:25:20] [INFO] [2025-12-24 17:25:20] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:25:21] [INFO] 
+============================================================
+[17:25:21] [SUCCESS] 回合 2 决策 (codex)
+[17:25:21] [INFO]   模型: gpt-5.2
+[17:25:21] [INFO]   状态: VP=0, 资源=6, 基地HP=120
+[17:25:21] [INFO]   动作 (2 个):
+[17:25:21] [INFO]     1. {
+    "type": "MOVE",
+    "unitId": "1",
+    "target": {
+        "x": 4,
+        "y": 5
+    },
+    "targetUnitId": null
+}
+[17:25:21] [INFO]     2. {
+    "type": "MOVE",
+    "unitId": "2",
+    "target": {
+        "x": 3,
+        "y": 6
+    },
+    "targetUnitId": null
+}
+[17:25:21] [INFO]   Codex 响应: [
+  {"type": "MOVE", "unitId": "1", "target": {"x": 4, "y": 5}},
+  {"type": "MOVE", "unitId": "2", "target": {"x": 3, "y": 6}}
+]...
+[17:25:21] [INFO] ============================================================
+
+[17:25:22] [INFO] [2025-12-24 17:25:22] [DEBUG] http://localhost:8000 "POST /api/action?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 45
+[17:25:22] [INFO] [2025-12-24 17:25:22] [INFO] �����ѽ��ܣ��������غ�: 3
+[17:25:22] [INFO] [2025-12-24 17:25:22] [INFO] \u2713 �غ� 2 �������ύ
+[17:25:23] [INFO] [2025-12-24 17:25:23] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:25:25] [INFO] [2025-12-24 17:25:25] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20317
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO]
+[17:25:25] [INFO] ============================================================
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO] �غ� 3 ��ʼ
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO] ============================================================
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO]
+[17:25:25] [INFO] === �غ� 3 ս��״̬ ===
+[17:25:25] [INFO] �ҷ���Ӫ: BLUE
+[17:25:25] [INFO] �ҷ� VP: 0 / 100
+[17:25:25] [INFO] �з� VP: δ֪��Fog��
+[17:25:25] [INFO] �ҷ���Դ: 7
+[17:25:25] [INFO] ����״̬: HP 120/120, λ�� (1, 6)
+[17:25:25] [INFO] 
+[17:25:25] [INFO] �ҷ���λ:
+[17:25:25] [INFO] - ��λ 1 (Scout): HP 30/30, λ�� (4, 5)
+[17:25:25] [INFO] - ��λ 2 (Raider): HP 50/50, λ�� (3, 6)
+[17:25:25] [INFO] 
+[17:25:25] [INFO] ��ͼ��Ϣ:
+[17:25:25] [INFO] 
+[17:25:25] [INFO] ��ͼ�ſ����ؼ�λ�ã���
+[17:25:25] [INFO] (6, 2) - �ű�
+[17:25:25] [INFO] (3, 3) - ��Դ, ��Դ��100
+[17:25:25] [INFO] (1, 6) - ����
+[17:25:25] [INFO] (6, 6) - ʥ���, ��ʥ��
+[17:25:25] [INFO] (11, 6) - ����, [δ֪]
+[17:25:25] [INFO] (9, 9) - ��Դ, [δ֪]
+[17:25:25] [INFO] 
+[17:25:25] [INFO] �ɼ��з���λ��
+[17:25:25] [INFO] - BLUE�� Scout (��λ1): HP 30/30, λ�� (4, 5)
+[17:25:25] [INFO] - RED�� Scout (��λ1): HP 30/30, λ�� (8, 5)
+[17:25:25] [INFO] - BLUE�� Raider (��λ2): HP 50/50, λ�� (3, 6)
+[17:25:25] [INFO] 
+[17:25:25] [INFO] ������Ϣ:
+[17:25:25] [INFO] �ű�: ռ���� = ��, ����ռ�� = 0 �غ�
+[17:25:25] [INFO] ʥ��: ��ȴ = 0, λ�� = {'x': 6, 'y': 6}
+[17:25:25] [INFO] 
+[17:25:25] [INFO] �غ�״̬: �������ύ = False, �з����ύ = False
+[17:25:25] [INFO] 
+[17:25:25] [INFO] ����¼�:
+[17:25:25] [INFO] - �������� +1 ��Դ
+[17:25:25] [INFO] - --- �� 2 �غϽ��� ---
+[17:25:25] [INFO] - ��λ 1 �� (3, 5) �ƶ��� (4, 5)
+[17:25:25] [INFO] - ��λ 2 �� (2, 6) �ƶ��� (3, 6)
+[17:25:25] [INFO] - �������� +1 ��Դ
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO] ��ʼ�����غ� 3 ��ս��״̬
+[17:25:25] [INFO] [2025-12-24 17:25:25] [INFO] ���� Codex CLI (���� 1/2)...
+[17:25:56] [INFO] [2025-12-24 17:25:56] [WARNING] \u2717 Codex CLI ��ʱ��30s�������� 1/2
+[17:25:57] [INFO] [2025-12-24 17:25:57] [INFO] ���� Codex CLI (���� 2/2)...
+[17:26:10] [INFO] [2025-12-24 17:26:10] [INFO] \u2713 Codex CLI ���óɹ�����ʱ 13.64s��
+[17:26:10] [INFO] [2025-12-24 17:26:10] [DEBUG] Codex ��Ӧ: [
+[17:26:10] [INFO] {"type": "MOVE", "unitId": "1", "target": {"x": 5, "y": 5}},
+[17:26:10] [INFO] {"type": "MOVE", "unitId": "2", "target": {"x": 4, "y": 6}}
+[17:26:10] [INFO] ]...
+[17:26:10] [INFO] [2025-12-24 17:26:10] [INFO] \u2713 Codex ���� 2 ������
+[17:26:10] [INFO] [2025-12-24 17:26:10] [DEBUG] ������־�ѱ���: logs\codex_decisions\turn_003_20251224_172610_codex.json
+[17:26:10] [INFO] [2025-12-24 17:26:10] [INFO] �ύ����: [{'type': 'MOVE', 'unitId': '1', 'target': {'x': 5, 'y': 5}, 'targetUnitId': None}, {'type': 'MOVE', 'unitId': '2', 'target': {'x': 4, 'y': 6}, 'targetUnitId': None}]
+[17:26:10] [INFO] [2025-12-24 17:26:10] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:10] [INFO] 
+============================================================
+[17:26:10] [SUCCESS] 回合 3 决策 (codex)
+[17:26:10] [INFO]   模型: gpt-5.2
+[17:26:10] [INFO]   状态: VP=0, 资源=7, 基地HP=120
+[17:26:10] [INFO]   动作 (2 个):
+[17:26:10] [INFO]     1. {
+    "type": "MOVE",
+    "unitId": "1",
+    "target": {
+        "x": 5,
+        "y": 5
+    },
+    "targetUnitId": null
+}
+[17:26:10] [INFO]     2. {
+    "type": "MOVE",
+    "unitId": "2",
+    "target": {
+        "x": 4,
+        "y": 6
+    },
+    "targetUnitId": null
+}
+[17:26:10] [INFO]   Codex 响应: [
+  {"type": "MOVE", "unitId": "1", "target": {"x": 5, "y": 5}},
+  {"type": "MOVE", "unitId": "2", "target": {"x": 4, "y": 6}}
+]...
+[17:26:10] [INFO] ============================================================
+
+[17:26:12] [INFO] [2025-12-24 17:26:12] [DEBUG] http://localhost:8000 "POST /api/action?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 45
+[17:26:12] [INFO] [2025-12-24 17:26:12] [INFO] �����ѽ��ܣ��������غ�: 3
+[17:26:12] [INFO] [2025-12-24 17:26:12] [INFO] \u2713 �غ� 3 �������ύ
+[17:26:13] [INFO] [2025-12-24 17:26:13] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:15] [INFO] [2025-12-24 17:26:15] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:16] [INFO] [2025-12-24 17:26:16] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:18] [INFO] [2025-12-24 17:26:18] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:19] [INFO] [2025-12-24 17:26:19] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:21] [INFO] [2025-12-24 17:26:21] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:22] [INFO] [2025-12-24 17:26:22] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:24] [INFO] [2025-12-24 17:26:24] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:25] [INFO] [2025-12-24 17:26:25] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:27] [INFO] [2025-12-24 17:26:27] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:28] [INFO] [2025-12-24 17:26:28] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:30] [INFO] [2025-12-24 17:26:30] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:31] [INFO] [2025-12-24 17:26:31] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:34] [INFO] [2025-12-24 17:26:34] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:35] [INFO] [2025-12-24 17:26:35] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:37] [INFO] [2025-12-24 17:26:37] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:38] [INFO] [2025-12-24 17:26:38] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:40] [INFO] [2025-12-24 17:26:40] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:41] [INFO] [2025-12-24 17:26:41] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:43] [INFO] [2025-12-24 17:26:43] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:44] [INFO] [2025-12-24 17:26:44] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:46] [INFO] [2025-12-24 17:26:46] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:47] [INFO] [2025-12-24 17:26:47] [DEBUG] Starting new HTTP connection (1): localhost:8000
+[17:26:49] [INFO] [2025-12-24 17:26:49] [DEBUG] http://localhost:8000 "GET /api/state?match_id=8300e893&side=BLUE&token=blue_8300e893 HTTP/1.1" 200 20316
+[17:26:50] [INFO] [2025-12-24 17:26:50] [DEBUG] Starting new HTTP connection (1): localhost:8000
+

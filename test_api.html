@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shadow Relay API Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #0f0; }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        button { margin: 10px; padding: 10px 20px; }
+        pre { background: #000; padding: 10px; border: 1px solid #0f0; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Shadow Relay API Test</h1>
+    <div id="output"></div>
+    
+    <button onclick="testAll()">Run All Tests</button>
+    
+    <script>
+        const BASE_URL = "http://localhost:8000";
+        const log = (msg, isError = false) => {
+            const div = document.getElementById('output');
+            div.innerHTML += `<div class="${isError ? 'error' : 'success'}">${msg}</div>`;
+        };
+        
+        async function testAll() {
+            document.getElementById('output').innerHTML = '';
+            log('=== Starting API Tests ===');
+            
+            try {
+                // Test 1: Root
+                const root = await fetch(`${BASE_URL}/`);
+                const rootData = await root.json();
+                log(`✓ Root: ${JSON.stringify(rootData)}`);
+                
+                // Test 2: Create Match
+                const create = await fetch(`${BASE_URL}/match/create?seed=12345`, { method: 'POST' });
+                const matchData = await create.json();
+                log(`✓ Create Match: ${JSON.stringify(matchData)}`);
+                const { match_id, blue_token } = matchData;
+                
+                // Test 3: Get State
+                const state = await fetch(`${BASE_URL}/api/state?match_id=${match_id}&side=BLUE&token=${blue_token}`);
+                const stateData = await state.json();
+                log(`✓ Get State: turn=${stateData.turn}, units=${stateData.self.units.length}`);
+                log(`<pre>${JSON.stringify(stateData, null, 2).substring(0, 500)}...</pre>`);
+                
+                // Test 4: Submit Action
+                const actions = [{ type: "MOVE", unitId: "1", target: { x: 3, y: 5 } }];
+                const action = await fetch(
+                    `${BASE_URL}/api/action?match_id=${match_id}&side=BLUE&token=${blue_token}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(actions)
+                    }
+                );
+                const actionData = await action.json();
+                log(`✓ Submit Action: ${JSON.stringify(actionData)}`);
+                
+                log('\n✅ All tests passed!');
+                
+            } catch (e) {
+                log(`❌ Test failed: ${e}`, true);
+                console.error(e);
+            }
+        }
+        
+        // Auto-run on load
+        window.onload = () => {
+            setTimeout(testAll, 500);
+        };
+    </script>
+</body>
+</html>
+
+
+

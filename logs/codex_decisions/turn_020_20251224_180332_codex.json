@@ -1,0 +1,56 @@
+{
+  "timestamp": "20251224_180332",
+  "turn": 20,
+  "side": "RED",
+  "decision_source": "codex",
+  "model": "gpt-5.2",
+  "state_summary": {
+    "vp": 30,
+    "res": 32,
+    "base_hp": 120,
+    "units": [
+      {
+        "id": "1",
+        "type": "Scout",
+        "hp": 30,
+        "pos": {
+          "x": 10,
+          "y": 6
+        },
+        "carrying": false
+      },
+      {
+        "id": "2",
+        "type": "Raider",
+        "hp": 20,
+        "pos": {
+          "x": 9,
+          "y": 7
+        },
+        "carrying": false
+      }
+    ]
+  },
+  "prompt": "你是一个回合制策略游戏 AI，需要分析当前战场并给出动作指令。\n\n## 游戏规则摘要\n- 胜利条件: 先达到 100 VP，或摧毁敌方基地，或 30 回合后高 VP 者胜\n- 得分方式: \n  1. 交付圣物 +30 VP\n  2. 占领信标 2 回合后每回合 +6 VP\n  3. 摧毁敌方基地立即获胜\n- 单位属性:\n  - Scout: HP 30, 攻击 10, 视野 5（适合侦察和运圣物）\n  - Raider: HP 50, 攻击 15, 视野 3（适合战斗）\n- 可用动作: MOVE, ATTACK, GATHER, PICKUP, DELIVER, DROP, PING, USE_SMOKE, USE_REPAIR, WAIT\n- 战术动作消耗资源: PING (1 res), USE_SMOKE (2 res), USE_REPAIR (2 res)\n- 约束: \n  - 每单位每回合 1 个动作\n  - 携带圣物不能 ATTACK，视野 -2\n  - MOVE/ATTACK 只能相邻格（曼哈顿距离 1）\n\n## 当前战场状态\n=== 回合 20 战场状态 ===\n我方阵营: RED\n我方 VP: 30 / 100\n敌方 VP: 未知（Fog）\n我方资源: 32\n基地状态: HP 120/120, 位置 (11, 6)\n\n我方单位:\n- 单位 1 (Scout): HP 30/30, 位置 (10, 6)\n- 单位 2 (Raider): HP 20/50, 位置 (9, 7)\n\n地图信息:\n\n地图概况（关键位置）：\n  (6, 2) - 信标, [记忆]\n  (3, 3) - 资源, [未知]\n  (1, 6) - 基地, [记忆]\n  (6, 6) - 圣物点\n  (11, 6) - 基地\n  (9, 9) - 资源, 资源量92\n\n可见敌方单位：\n  - BLUE方 Scout (单位1): HP 30/30, 位置 (8, 5)\n  - RED方 Scout (单位1): HP 30/30, 位置 (10, 6)\n  - RED方 Raider (单位2): HP 20/50, 位置 (9, 7)\n  - BLUE方 Raider (单位2): HP 20/50, 位置 (8, 9)\n\n公共信息:\n  信标: 占领者 = 无, 连续占领 = 0 回合\n  圣物: 冷却 = 1, 位置 = 未知\n\n回合状态: 己方已提交 = False, 敌方已提交 = False\n\n最近事件:\n  - 单位 2 从 (9, 6) 移动到 (9, 7)\n  - 单位 1 成功交付圣物！+30 VP\n  - 被动收入 +1 资源\n  - --- 第 19 回合结算 ---\n  - 被动收入 +1 资源\n\n## 战术示例参考\n场景: 开局探索\n推荐动作: [{\"type\": \"MOVE\", \"unitId\": \"1\", \"target\": {\"x\": 3, \"y\": 5}}]\n原因: Scout 视野 5 格，向中心移动可获取更多地图信息\n\n场景: 拾取圣物\n推荐动作: [{\"type\": \"PICKUP\", \"unitId\": \"1\"}]\n原因: 圣物在当前位置且冷却为 0，立即拾取可获得先机\n\n场景: 运送圣物\n推荐动作: [{\"type\": \"MOVE\", \"unitId\": \"1\", \"target\": {\"x\": 4, \"y\": 6}}]\n原因: Scout 携带圣物，优先路线返回基地，注意视野降低需小心敌方伏击\n\n## 任务\n分析战场，制定本回合策略，返回 JSON 格式的动作列表。\n\n## 决策要点\n1. **优先级**:\n   - 紧急: 基地 HP < 30 → 防守; 携带圣物且相邻基地 → DELIVER; 单位 HP < 15 → 撤退\n   - 重要: 圣物可拾取 → PICKUP; 信标无人 → 占领; 敌方相邻 → 评估 ATTACK\n   - 常规: 探索、采集资源、优化站位\n2. **风险评估**: 避免单位无谓牺牲，保护携带圣物的单位\n3. **资源管理**: 保留资源用于关键战术动作（PING 侦察、SMOKE 掩护、REPAIR 续航）\n\n## 输出格式（严格 JSON，不要添加任何解释文字）\n```json\n[\n  {\"type\": \"MOVE\", \"unitId\": \"1\", \"target\": {\"x\": 6, \"y\": 6}},\n  {\"type\": \"ATTACK\", \"unitId\": \"2\", \"target\": {\"x\": 10, \"y\": 7}}\n]\n```\n\n请直接输出 JSON 数组，不要添加任何其他文字。\n",
+  "codex_response": "[\n  {\"type\":\"MOVE\",\"unitId\":\"1\",\"target\":{\"x\":9,\"y\":6}},\n  {\"type\":\"MOVE\",\"unitId\":\"2\",\"target\":{\"x\":10,\"y\":7}}\n]",
+  "actions": [
+    {
+      "type": "MOVE",
+      "unitId": "1",
+      "target": {
+        "x": 9,
+        "y": 6
+      },
+      "targetUnitId": null
+    },
+    {
+      "type": "MOVE",
+      "unitId": "2",
+      "target": {
+        "x": 10,
+        "y": 7
+      },
+      "targetUnitId": null
+    }
+  ]
+}

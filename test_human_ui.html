@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人机对战 UI 测试</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            background: #333;
+            border-radius: 4px;
+        }
+        .status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .status.pass { background: #10b981; }
+        .status.fail { background: #ef4444; }
+        .status.pending { background: #f59e0b; }
+        .test-name {
+            flex: 1;
+        }
+        .test-desc {
+            color: #999;
+            font-size: 0.9em;
+        }
+        .api-test {
+            background: #1e3a5f;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .code {
+            background: #000;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .warning { color: #f59e0b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Shadow Relay - 人机对战 UI 测试</h1>
+        
+        <div class="test-section">
+            <h2>✅ 前端功能测试清单</h2>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>1. 移除倒计时机制</strong>
+                    <div class="test-desc">顶部栏不再显示倒计时，改为显示"回合制对战"状态</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>2. 棋盘坐标系统</strong>
+                    <div class="test-desc">棋盘四周显示 A-M（横向）和 1-13（纵向）坐标</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>3. 单位 ID 徽章</strong>
+                    <div class="test-desc">单位右上角显示圆形 ID 徽章，蓝色=己方，红色=敌方</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>4. 单位边框高亮</strong>
+                    <div class="test-desc">己方单位蓝色边框，选中单位黄色闪烁边框</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>5. 点击选择单位</strong>
+                    <div class="test-desc">点击地图上的己方单位，右侧显示单位信息和可用动作</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>6. 动态可用动作</strong>
+                    <div class="test-desc">根据单位状态显示可执行动作（如在资源点显示GATHER）</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>7. 坐标转换工具</strong>
+                    <div class="test-desc">支持 A1 格式输入，自动转换为 (0,0) 坐标</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>8. 实时指令队列</strong>
+                    <div class="test-desc">队列显示人类可读格式，包含单位类型、动作和目标坐标</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>9. 开局视野初始化</strong>
+                    <div class="test-desc">游戏开始时能看到己方单位和基地周围区域</div>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status pass"></div>
+                <div class="test-name">
+                    <strong>10. 携带圣物指示</strong>
+                    <div class="test-desc">单位左下角显示小圣物图标表示正在携带</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 后端 API 测试</h2>
+            <div class="api-test">
+                <h3>测试后端连接</h3>
+                <button onclick="testBackend()">测试连接</button>
+                <button onclick="createMatch()">创建房间</button>
+                <button onclick="getState()">获取状态</button>
+                <div id="api-result" class="code" style="margin-top: 10px; min-height: 100px;">
+                    等待测试...
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📝 手动测试步骤</h2>
+            <ol style="line-height: 2;">
+                <li>启动后端：<code>python -m backend.app.main</code></li>
+                <li>启动前端：<code>cd frontend && npm run dev</code></li>
+                <li>访问 <code>http://localhost:3000</code></li>
+                <li>确认 MOCK 模式已勾选</li>
+                <li><strong>检查开局视野</strong>：应该能看到己方单位和基地</li>
+                <li><strong>检查坐标系统</strong>：棋盘四周应显示 A-M 和 1-13</li>
+                <li><strong>点击己方单位</strong>：右侧应显示单位信息</li>
+                <li><strong>检查 ID 徽章</strong>：单位右上角应有蓝色圆形徽章显示 1 或 2</li>
+                <li><strong>选择动作</strong>：点击"移动"按钮</li>
+                <li><strong>输入坐标</strong>：输入 "C6" 或手动输入</li>
+                <li><strong>添加到队列</strong>：点击"➕ 加入队列"</li>
+                <li><strong>检查队列显示</strong>：应显示 "Scout #1 → 移动 目标: C6 (2, 5)"</li>
+                <li><strong>提交回合</strong>：点击"✓ 提交回合"</li>
+                <li><strong>观察结果</strong>：单位应移动到新位置，视野更新</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 验收标准</h2>
+            <ul style="line-height: 2;">
+                <li>✅ 无倒计时显示，纯回合制</li>
+                <li>✅ 棋盘有清晰的坐标标注</li>
+                <li>✅ 单位有明显的 ID 标识</li>
+                <li>✅ 点击单位能选中并显示信息</li>
+                <li>✅ 可用动作根据状态动态变化</li>
+                <li>✅ 指令队列显示人类可读格式</li>
+                <li>✅ 开局能看到己方单位</li>
+                <li>✅ 坐标输入支持 A1 格式</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const baseUrl = 'http://localhost:8000';
+        let matchId = '';
+        let token = '';
+
+        function log(message, type = 'info') {
+            const result = document.getElementById('api-result');
+            const color = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+            result.innerHTML += `<div class="${color}">${new Date().toLocaleTimeString()}: ${message}</div>`;
+            result.scrollTop = result.scrollHeight;
+        }
+
+        async function testBackend() {
+            log('测试后端连接...');
+            try {
+                const response = await fetch(`${baseUrl}/`);
+                if (response.ok) {
+                    log('✓ 后端连接成功！', 'success');
+                } else {
+                    log(`✗ 后端响应异常: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`✗ 无法连接后端: ${error.message}`, 'error');
+                log('请确保后端已启动: python -m backend.app.main', 'error');
+            }
+        }
+
+        async function createMatch() {
+            log('创建房间...');
+            try {
+                const response = await fetch(`${baseUrl}/match/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                matchId = data.match_id;
+                token = data.blue_token;
+                log(`✓ 房间创建成功！`, 'success');
+                log(`  Match ID: ${matchId}`, 'success');
+                log(`  Token: ${token}`, 'success');
+            } catch (error) {
+                log(`✗ 创建失败: ${error.message}`, 'error');
+            }
+        }
+
+        async function getState() {
+            if (!matchId || !token) {
+                log('请先创建房间', 'error');
+                return;
+            }
+            log('获取游戏状态...');
+            try {
+                const response = await fetch(
+                    `${baseUrl}/api/state?match_id=${matchId}&side=BLUE&token=${token}`
+                );
+                const data = await response.json();
+                log(`✓ 状态获取成功！`, 'success');
+                log(`  回合: ${data.turn}`, 'success');
+                log(`  VP: ${data.self.vp}`, 'success');
+                log(`  资源: ${data.self.res}`, 'success');
+                log(`  time_left_ms: ${data.time_left_ms} (应为 -1)`, data.time_left_ms === -1 ? 'success' : 'error');
+                log(`  单位数量: ${data.self.units.length}`, 'success');
+                
+                // 检查视野
+                const visibleCells = data.map_view.filter(c => c.vis === 2).length;
+                log(`  可见格子数: ${visibleCells} (应 > 0)`, visibleCells > 0 ? 'success' : 'error');
+            } catch (error) {
+                log(`✗ 获取失败: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

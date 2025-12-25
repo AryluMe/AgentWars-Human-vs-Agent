@@ -1,0 +1,22 @@
+project: shadow-relay
+version: 0.1.0
+stage: prototype
+milestone: "M1: LAN开房+AI API对战+RPA UI稳定+JSONL回放"
+modules:
+  frontend_rpa_ui: L2   # Mock模式完整，Live模式已对接
+  backend_api: L2       # 核心API已实现并可用
+  deterministic_engine: L2  # 完整结算逻辑已实现
+  replay_pipeline: L1   # JSONL写入完成，回放UI待实现
+  codex_cli_client: L2  # Codex CLI集成，支持AI对战
+focus:
+  - "确定性结算与seed复现"
+  - "Fog裁剪一致性（对局复盘必须能解释当时可见信息）"
+  - "UI DOM id 稳定（RPA 不碎）"
+completed:
+  - "游戏引擎：地图初始化、回合结算、碰撞检测"
+  - "API端点：创建/加入房间、获取状态、提交动作"
+  - "Fog of War：视野计算与裁剪"
+  - "JSONL日志：双方可见状态记录"
+  - "前端Live对接：创建/加入/提交动作"
+  - "Codex CLI集成：静态规则文档、决策引擎、子进程管理、create_with_codex端点"
+

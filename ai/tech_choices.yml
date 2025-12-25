@@ -1,0 +1,19 @@
+choices:
+  - topic: backend_framework
+    decision: "FastAPI + Uvicorn"
+    rationale: "HTTP接口天然适配AI Agent；LAN部署简单；Python实现引擎快"
+    alternatives: ["Flask", "Node/Express"]
+    boundary: "v0.1 不做 WebSocket 强推流；如需观战再加"
+  - topic: determinism_policy
+    decision: "纯确定性结算；随机仅允许地图/刷新且受seed控制"
+    rationale: "复盘与推演为核心；避免争议"
+    boundary: "禁止命中率/暴击等战斗随机"
+  - topic: replay_format
+    decision: "JSONL（逐回合逐阵营可见快照）"
+    rationale: "写入简单；可流式；易回放/检索"
+  - topic: codex_integration
+    decision: "后端子进程管理 + 静态规则文档 + CLI轮询"
+    rationale: "保持协议兼容（完全复用现有 Bot API）；静态文档便于 prompt 构建；子进程隔离便于监控和清理；轮询模式简单可靠"
+    alternatives: ["WebSocket推送", "内嵌SDK", "独立服务"]
+    boundary: "v0.1 使用降级策略（简单规则）替代真实 Codex API；实际部署时需对接 OpenAI Codex"
+

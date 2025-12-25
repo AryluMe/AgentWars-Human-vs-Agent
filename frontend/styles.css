@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure fixed layout stability */
+body { overflow: hidden; }
+

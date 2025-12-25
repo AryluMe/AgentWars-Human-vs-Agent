@@ -1,0 +1,298 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shadow Relay Action Schema",
+  "description": "定义所有可用游戏动作的结构和约束",
+  "version": "0.1.0",
+  
+  "definitions": {
+    "Position": {
+      "type": "object",
+      "properties": {
+        "x": {"type": "integer", "minimum": 0, "maximum": 12},
+        "y": {"type": "integer", "minimum": 0, "maximum": 12}
+      },
+      "required": ["x", "y"]
+    },
+    
+    "BaseAction": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string"},
+        "unitId": {"type": "string", "pattern": "^[0-9]+$"}
+      },
+      "required": ["type", "unitId"]
+    }
+  },
+  
+  "actions": {
+    "MOVE": {
+      "description": "移动到相邻格子（曼哈顿距离=1）",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "MOVE"},
+              "target": {"$ref": "#/definitions/Position"}
+            },
+            "required": ["target"]
+          }
+        ]
+      },
+      "constraints": {
+        "manhattan_distance": 1,
+        "target_passable": true,
+        "target_occupied": false
+      },
+      "examples": [
+        {"type": "MOVE", "unitId": "1", "target": {"x": 3, "y": 5}}
+      ]
+    },
+    
+    "ATTACK": {
+      "description": "攻击相邻格子的敌方单位或基地",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "ATTACK"},
+              "target": {"$ref": "#/definitions/Position"}
+            },
+            "required": ["target"]
+          }
+        ]
+      },
+      "constraints": {
+        "manhattan_distance": 1,
+        "cannot_carry_relic": true,
+        "target_must_be_visible": true,
+        "target_must_be_enemy": true
+      },
+      "examples": [
+        {"type": "ATTACK", "unitId": "2", "target": {"x": 10, "y": 7}}
+      ]
+    },
+    
+    "GATHER": {
+      "description": "在资源点采集资源 (+2 res)",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "GATHER"}
+            }
+          }
+        ]
+      },
+      "constraints": {
+        "current_cell_must_be_resource": true,
+        "resource_amount_gt_0": true
+      },
+      "examples": [
+        {"type": "GATHER", "unitId": "1"}
+      ]
+    },
+    
+    "PICKUP": {
+      "description": "拾取圣物",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "PICKUP"}
+            }
+          }
+        ]
+      },
+      "constraints": {
+        "relic_at_current_position": true,
+        "relic_cooldown_zero": true,
+        "unit_not_carrying": true
+      },
+      "effects": {
+        "unit_carrying": true,
+        "vision_penalty": -2
+      },
+      "examples": [
+        {"type": "PICKUP", "unitId": "1"}
+      ]
+    },
+    
+    "DELIVER": {
+      "description": "将圣物交付到己方基地 (+30 VP)",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "DELIVER"}
+            }
+          }
+        ]
+      },
+      "constraints": {
+        "unit_carrying_relic": true,
+        "adjacent_to_own_base": true
+      },
+      "effects": {
+        "vp_gain": 30,
+        "relic_respawn_cooldown": 3
+      },
+      "examples": [
+        {"type": "DELIVER", "unitId": "1"}
+      ]
+    },
+    
+    "DROP": {
+      "description": "丢弃圣物到当前位置",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "DROP"}
+            }
+          }
+        ]
+      },
+      "constraints": {
+        "unit_carrying_relic": true
+      },
+      "examples": [
+        {"type": "DROP", "unitId": "1"}
+      ]
+    },
+    
+    "PING": {
+      "description": "侦察指定区域（目标及周围5格强制可见2回合），消耗1资源",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "PING"},
+              "target": {"$ref": "#/definitions/Position"}
+            },
+            "required": ["target"]
+          }
+        ]
+      },
+      "constraints": {
+        "resource_cost": 1,
+        "minimum_resources": 1
+      },
+      "effects": {
+        "reveal_area": "target + manhattan_distance_1",
+        "duration": 2
+      },
+      "examples": [
+        {"type": "PING", "unitId": "1", "target": {"x": 6, "y": 6}}
+      ]
+    },
+    
+    "USE_SMOKE": {
+      "description": "在相邻格子释放烟雾（敌方不可见2回合），消耗2资源",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "USE_SMOKE"},
+              "target": {"$ref": "#/definitions/Position"}
+            },
+            "required": ["target"]
+          }
+        ]
+      },
+      "constraints": {
+        "resource_cost": 2,
+        "minimum_resources": 2,
+        "manhattan_distance": 1
+      },
+      "effects": {
+        "smoke_duration": 2,
+        "enemy_cannot_see": true,
+        "enemy_cannot_attack": true
+      },
+      "examples": [
+        {"type": "USE_SMOKE", "unitId": "2", "target": {"x": 5, "y": 6}}
+      ]
+    },
+    
+    "USE_REPAIR": {
+      "description": "修理相邻己方单位或基地 (+10 HP)，消耗2资源",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "USE_REPAIR"},
+              "target": {"$ref": "#/definitions/Position"},
+              "targetUnitId": {"type": "string", "pattern": "^[0-9]+$"}
+            }
+          }
+        ],
+        "oneOf": [
+          {"required": ["target"]},
+          {"required": ["targetUnitId"]}
+        ]
+      },
+      "constraints": {
+        "resource_cost": 2,
+        "minimum_resources": 2,
+        "manhattan_distance": 1,
+        "target_must_be_friendly": true,
+        "target_no_repair_cooldown": true
+      },
+      "effects": {
+        "hp_restore": 10,
+        "repair_cooldown": 2
+      },
+      "examples": [
+        {"type": "USE_REPAIR", "unitId": "1", "targetUnitId": "2"},
+        {"type": "USE_REPAIR", "unitId": "1", "target": {"x": 1, "y": 6}}
+      ]
+    },
+    
+    "WAIT": {
+      "description": "本回合不执行动作（待机）",
+      "schema": {
+        "allOf": [
+          {"$ref": "#/definitions/BaseAction"},
+          {
+            "properties": {
+              "type": {"const": "WAIT"}
+            }
+          }
+        ]
+      },
+      "constraints": {},
+      "examples": [
+        {"type": "WAIT", "unitId": "1"}
+      ]
+    }
+  },
+  
+  "action_list_schema": {
+    "type": "array",
+    "items": {
+      "oneOf": [
+        {"$ref": "#/actions/MOVE/schema"},
+        {"$ref": "#/actions/ATTACK/schema"},
+        {"$ref": "#/actions/GATHER/schema"},
+        {"$ref": "#/actions/PICKUP/schema"},
+        {"$ref": "#/actions/DELIVER/schema"},
+        {"$ref": "#/actions/DROP/schema"},
+        {"$ref": "#/actions/PING/schema"},
+        {"$ref": "#/actions/USE_SMOKE/schema"},
+        {"$ref": "#/actions/USE_REPAIR/schema"},
+        {"$ref": "#/actions/WAIT/schema"}
+      ]
+    },
+    "maxItems": 10
+  }
+}
+

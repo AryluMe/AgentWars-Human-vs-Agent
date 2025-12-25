@@ -1,0 +1,50 @@
+{
+  "timestamp": "20251224_180258",
+  "turn": 19,
+  "side": "RED",
+  "decision_source": "fallback",
+  "model": null,
+  "state_summary": {
+    "vp": 30,
+    "res": 31,
+    "base_hp": 120,
+    "units": [
+      {
+        "id": "1",
+        "type": "Scout",
+        "hp": 30,
+        "pos": {
+          "x": 10,
+          "y": 6
+        },
+        "carrying": false
+      },
+      {
+        "id": "2",
+        "type": "Raider",
+        "hp": 20,
+        "pos": {
+          "x": 9,
+          "y": 7
+        },
+        "carrying": false
+      }
+    ]
+  },
+  "prompt": null,
+  "codex_response": null,
+  "actions": [
+    {
+      "type": "WAIT",
+      "unitId": "1",
+      "target": null,
+      "targetUnitId": null
+    },
+    {
+      "type": "WAIT",
+      "unitId": "2",
+      "target": null,
+      "targetUnitId": null
+    }
+  ]
+}
